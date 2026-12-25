@@ -1,0 +1,21 @@
+# Example hardened Caddy reverse proxy for your Linux trading API/dashboard
+# Replace trading.example.com and generate your bcrypt hash with: caddy hash-password
+
+trading.example.com {
+	basic_auth /admin* {
+		admin $2a$14$REPLACE_WITH_CADDY_HASH_PASSWORD_OUTPUT
+	}
+
+	reverse_proxy 127.0.0.1:7860
+
+	encode gzip zstd
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+}

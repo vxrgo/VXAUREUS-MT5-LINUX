@@ -1,0 +1,15 @@
+[Unit]
+Description=MetaTrader 5 Terminal (Headless Wine + Xvfb + noVNC)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/mt5-stack/mt5.env
+ExecStart=/opt/mt5/start-stack.sh
+WorkingDirectory=/opt/mt5
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

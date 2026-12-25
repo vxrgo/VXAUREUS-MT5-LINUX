@@ -1,0 +1,14 @@
+[Unit]
+Description=MT5 Bridge (Wine Python -> Local Linux REST API)
+After=mt5-terminal.service
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/mt5-stack/mt5.env
+ExecStart=/usr/bin/wine C:\py312\python.exe C:\mt5-bridge.py
+WorkingDirectory=/opt/mt5/prefix/drive_c
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

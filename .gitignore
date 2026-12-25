@@ -1,0 +1,22 @@
+# Environment & secrets
+.env
+*.env
+!.env.example
+*.key
+*.pem
+
+# Runtime logs & Wine prefix
+*.log
+prefix/
+*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,13 @@
+[Unit]
+Description=MT5 Stack Self-Healing Watchdog
+After=mt5-terminal.service mt5-bridge.service
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/mt5-stack/mt5.env
+ExecStart=/usr/bin/python3 /opt/mt5/watchdog.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
